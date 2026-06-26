@@ -13,8 +13,52 @@ script = ExtResource("1_suwb4")
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1394204348]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="VBoxContainer" unique_id=1218894169]
+[node name="Category Settings" type="FoldableContainer" parent="VBoxContainer" unique_id=969952780]
 layout_mode = 2
-text = "Test"
+folded = true
+title = "Category Settings"
 
-[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Category Settings" unique_id=1799267352]
+visible = false
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Category Settings/VBoxContainer" unique_id=217519734]
+layout_mode = 2
+
+[node name="CatName" type="LineEdit" parent="VBoxContainer/Category Settings/VBoxContainer/HBoxContainer" unique_id=1649351913]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AddCat" type="Button" parent="VBoxContainer/Category Settings/VBoxContainer/HBoxContainer" unique_id=2002419268]
+layout_mode = 2
+text = "Add
+"
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/Category Settings/VBoxContainer" unique_id=138115791]
+layout_mode = 2
+
+[node name="List" type="VBoxContainer" parent="VBoxContainer/Category Settings/VBoxContainer" unique_id=1348205635]
+layout_mode = 2
+
+[node name="OpenNotes" type="FoldableContainer" parent="VBoxContainer" unique_id=374993344]
+layout_mode = 2
+title = "Open"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/OpenNotes" unique_id=1913503801]
+layout_mode = 2
+
+[node name="ProgressNotes" type="FoldableContainer" parent="VBoxContainer" unique_id=1691070899]
+layout_mode = 2
+title = "In Progress"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/ProgressNotes" unique_id=2011613285]
+layout_mode = 2
+
+[node name="ClosedNotes" type="FoldableContainer" parent="VBoxContainer" unique_id=2066873027]
+layout_mode = 2
+folded = true
+title = "Closed"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/ClosedNotes" unique_id=2007754373]
+visible = false
+layout_mode = 2

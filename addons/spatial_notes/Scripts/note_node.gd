@@ -8,6 +8,7 @@ enum NoteStatus {OPEN, IN_PROGRESS, CLOSED}
 	set(state):
 		noteStatus = state
 		_on_status_changed()
+		bus.changed.emit.call_deferred()
 		
 @export var noteCategory: String = "" :
 	set(cat):
@@ -22,14 +23,33 @@ enum NoteStatus {OPEN, IN_PROGRESS, CLOSED}
 var label: Label3D
 var mat: Material
 
+class _Bus extends RefCounted:
+	signal changed
+
+static var bus := _Bus.new()
+
+func _validate_property(property: Dictionary) -> void:
+	if property.name == "noteCategory":
+		property.hint = PROPERTY_HINT_ENUM
+		property.hint_string = ",".join(NoteCategories.instance().names)
+
 func _enter_tree() -> void:
-	mat = preload("res://addons/spatial_notes/Materials/marker_mat.tres")
+	if Engine.is_editor_hint():
+		bus.changed.emit.call_deferred()
+		renamed.connect(func(): bus.changed.emit.call_deferred())
+		mat = preload("res://addons/spatial_notes/Materials/marker_mat.tres")
+
+func _exit_tree() -> void:
+	if Engine.is_editor_hint():
+		bus.changed.emit.call_deferred()
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		NoteCategories.instance().changed.connect(notify_property_list_changed)
 	if has_node("Label3D"):
 		label = %Label3D
 		return
-
+	
 	self.mesh = QuadMesh.new()
 	self.set_surface_override_material(0, mat)
 	

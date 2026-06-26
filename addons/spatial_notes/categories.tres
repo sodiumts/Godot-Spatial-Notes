@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="NoteCategories" format=3 uid="uid://dy6caxxupgwq5"]
+
+[ext_resource type="Script" uid="uid://llv5ifi7t4av" path="res://addons/spatial_notes/Scripts/NoteCategories.gd" id="1_y5g45"]
+
+[resource]
+script = ExtResource("1_y5g45")
+names = PackedStringArray("Bug", "Art", "Layout", "New new")
