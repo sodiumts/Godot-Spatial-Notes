@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://771jkjsv3bdf"]
+
+[ext_resource type="Shader" uid="uid://micmviu8jqap" path="res://addons/spatial_notes/Materials/marker_mat.gdshader" id="1_0hpaw"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_0hpaw")
+shader_parameter/color_status = Color(1, 0, 0, 1)
+shader_parameter/color_category = Color(0, 1, 0, 1)

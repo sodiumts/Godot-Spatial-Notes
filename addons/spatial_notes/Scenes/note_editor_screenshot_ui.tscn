@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bu3kgvxasp10d"]
+
+[ext_resource type="Script" uid="uid://43gmym4xfy6l" path="res://addons/spatial_notes/Scripts/note_editor_screenshot_ui.gd" id="1_3mr4d"]
+[ext_resource type="Texture2D" uid="uid://e6e8tc7p3jt4" path="res://Screenshots/putercar.jpg" id="2_wmesr"]
+
+[node name="ScreenshotProperty" type="MarginContainer" unique_id=417106291]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_3mr4d")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=685493288]
+layout_mode = 2
+
+[node name="AddScreenshotButton" type="Button" parent="VBoxContainer" unique_id=910754433]
+layout_mode = 2
+text = "Add Screenshot"
+
+[node name="RemoveScreenshotButton" type="Button" parent="VBoxContainer" unique_id=1459089441]
+visible = false
+layout_mode = 2
+text = "Remove Screenshot"
+
+[node name="ScreenshotCont" type="PanelContainer" parent="VBoxContainer" unique_id=899422766]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+tooltip_text = "Expand screenshot"
+
+[node name="ScreenshotDisplay" type="TextureRect" parent="VBoxContainer/ScreenshotCont" unique_id=1267118410]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture = ExtResource("2_wmesr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ScreenshotPick" type="FileDialog" parent="." unique_id=138311536]
+title = "Open a File"
+file_mode = 0
+filters = PackedStringArray("*.png,*.jpg,*.jpeg;Image Files;image/png,image/jpeg")
+
+[connection signal="pressed" from="VBoxContainer/AddScreenshotButton" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/RemoveScreenshotButton" to="." method="_on_remove_screenshot_button_pressed"]
+[connection signal="gui_input" from="VBoxContainer/ScreenshotCont/ScreenshotDisplay" to="." method="_on_screenshot_display_gui_input"]
+[connection signal="file_selected" from="ScreenshotPick" to="." method="_on_screenshot_pick_file_selected"]

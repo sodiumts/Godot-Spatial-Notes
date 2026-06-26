@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bqgn5ot2plc7n"]
+
+[ext_resource type="Script" uid="uid://xpytm7vxu7si" path="res://addons/spatial_notes/Scripts/note_editor_video_ui.gd" id="1_6enao"]
+[ext_resource type="Script" uid="uid://culjnhb0y211n" path="res://addons/spatial_notes/Scripts/editor_playable_video.gd" id="2_roo37"]
+
+[node name="NoteEditorVideoUi" type="MarginContainer" unique_id=1296567649]
+offset_right = 200.0
+offset_bottom = 235.0
+script = ExtResource("1_6enao")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=847319693]
+layout_mode = 2
+
+[node name="AddVideoButton" type="Button" parent="VBoxContainer" unique_id=516729523]
+layout_mode = 2
+text = "Add Video"
+
+[node name="RemoveVideoButton" type="Button" parent="VBoxContainer" unique_id=1609255979]
+visible = false
+layout_mode = 2
+text = "Remove Video"
+
+[node name="VideoCont" type="PanelContainer" parent="VBoxContainer" unique_id=1078490339]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="VBoxContainer/VideoCont" unique_id=346179700]
+layout_mode = 2
+ratio = 1.7778
+
+[node name="VideoDisplay" type="VideoStreamPlayer" parent="VBoxContainer/VideoCont/AspectRatioContainer" unique_id=1265842490]
+layout_mode = 2
+tooltip_text = "Expand video"
+mouse_default_cursor_shape = 2
+audio_track = 10
+autoplay = true
+expand = true
+loop = true
+script = ExtResource("2_roo37")
+
+[node name="VideoPick" type="FileDialog" parent="." unique_id=1060702768]
+oversampling_override = 1.0
+title = "Open a File"
+file_mode = 0
+filters = PackedStringArray("*.ogv; ogv Video")
+
+[connection signal="kick_video" from="." to="VBoxContainer/VideoCont/AspectRatioContainer/VideoDisplay" method="_receive_kick_video"]
+[connection signal="pressed" from="VBoxContainer/AddVideoButton" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/RemoveVideoButton" to="." method="_on_remove_video_button_pressed"]
+[connection signal="gui_input" from="VBoxContainer/VideoCont/AspectRatioContainer/VideoDisplay" to="." method="_on_video_display_gui_input"]
+[connection signal="file_selected" from="VideoPick" to="." method="_on_video_pick_file_selected"]
